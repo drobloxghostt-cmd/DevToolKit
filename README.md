@@ -88,6 +88,14 @@ Get JSON output for scripts and automation:
 devtoolkit . --json
 ~~~
 
+Export [SARIF 2.1.0](https://sarifweb.azurewebsites.net/) for compatible code-scanning tools:
+
+~~~bash
+devtoolkit . --sarif > devtoolkit.sarif
+~~~
+
+The SARIF report includes rule IDs, file locations, and line numbers—not matched credential values. The command returns exit code `1` when findings are present, even when the report is successfully generated.
+
 Check the installed version:
 
 ~~~bash
