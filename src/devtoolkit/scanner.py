@@ -59,7 +59,7 @@ def scan_path(root: str | Path) -> list[Finding]:
                 continue
             if any(part in DEFAULT_IGNORES for part in item.parts):
                 continue
-            if item.name.startswith(".") and item.suffix not in {".env"}:
+            if item.name.startswith(".") and item.name != ".env" and not item.name.startswith(".env."):
                 continue
             if item.suffix.lower() in TEXT_SUFFIXES or item.name in {".env", "Dockerfile"}:
                 candidates.append(item)
