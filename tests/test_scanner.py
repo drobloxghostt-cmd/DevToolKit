@@ -68,6 +68,35 @@ class ScannerTests(unittest.TestCase):
         self.assertNotIn(token, output.getvalue())
         self.assertIn('"github-token"', output.getvalue())
 
+    def test_skips_unsupported_file_extensions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "notes.bin").write_text(
+                'password = "secretvalue123"', encoding="utf-8"
+            )
+            self.assertEqual(scan_path(root), [])
+
+    def test_does_not_follow_symlinked_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            outside = root / "outside.env"
+            outside.write_text('password = "secretvalue123"', encoding="utf-8")
+            link = root / "linked.env"
+            try:
+                link.symlink_to(outside)
+            except (OSError, NotImplementedError):
+                self.skipTest("Symlinks are not supported on this platform")
+            self.assertEqual(scan_path(root), [])
+
+    def test_single_file_scan_reports_supported_text_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = root / "config.yaml"
+            target.write_text('password = "secretvalue123"', encoding="utf-8")
+            findings = scan_path(target)
+        self.assertEqual(len(findings), 1)
+        self.assertEqual(findings[0].path, "config.yaml")
+
 
 def main_for_path(path):
     import sys
