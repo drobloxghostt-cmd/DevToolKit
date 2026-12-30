@@ -100,6 +100,41 @@ class ScannerTests(unittest.TestCase):
         self.assertEqual(findings[0].path, "config.yaml")
 
 
+    def test_cli_sarif_output_is_valid_and_redacted(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "settings.env"
+            token = "ghp_" + "C" * 30
+            target.write_text(f'GITHUB_TOKEN="{token}"', encoding="utf-8")
+            output = io.StringIO()
+            import sys
+            previous = sys.argv
+            try:
+                sys.argv = ["devtoolkit", str(target), "--sarif"]
+                with contextlib.redirect_stdout(output):
+                    exit_code = main()
+            finally:
+                sys.argv = previous
+        report = __import__("json").loads(output.getvalue())
+        self.assertEqual(exit_code, 1)
+        self.assertEqual(report["version"], "2.1.0")
+        result = report["runs"][0]["results"][0]
+        self.assertEqual(result["ruleId"], "github-token")
+        self.assertEqual(result["locations"][0]["physicalLocation"]["region"]["startLine"], 1)
+        self.assertNotIn(token, output.getvalue())
+
+    def test_cli_rejects_json_and_sarif_together(self):
+        import sys
+        previous = sys.argv
+        try:
+            sys.argv = ["devtoolkit", "--json", "--sarif"]
+            with contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit) as raised:
+                    main()
+        finally:
+            sys.argv = previous
+        self.assertEqual(raised.exception.code, 2)
+
+
 def main_for_path(path):
     import sys
 
