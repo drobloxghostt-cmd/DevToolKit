@@ -23,3 +23,7 @@ The scanner reports the file path, line number, rule identifier, and a fixed exp
 - Do not put real credentials in test fixtures or public issues.
 - If a real credential has been exposed, revoke or rotate it using the provider's official process.
 - Do not rely on this early-stage utility as your only security control.
+
+## SARIF output
+
+Use `devtoolkit . --sarif` to emit a SARIF 2.1.0 report for compatible code-scanning tools. The report contains rule IDs, file URIs, line numbers, and fixed messages only. It does not include matched credential values. JSON and SARIF output modes are mutually exclusive.
