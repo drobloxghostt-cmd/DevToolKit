@@ -4,7 +4,7 @@ from devtoolkit.scanner import scan_text
 
 class ScannerTests(unittest.TestCase):
     def test_detects_github_token_without_printing_it(self):
-        token = "ghp_" + "A" *  thirty = "A" * 30
+        token = "ghp_" + "A" * 30
         findings = scan_text(f'GITHUB_TOKEN="{token}"', "settings.env")
         self.assertEqual(len(findings), 1)
         self.assertEqual(findings[0].rule, "github-token")
@@ -19,7 +19,7 @@ class ScannerTests(unittest.TestCase):
         self.assertEqual(findings, [])
 
     def test_reports_line_numbers(self):
-        findings = scan_text("safe = True\npassword = \"secretvalue123\"")
+        findings = scan_text('safe = True\npassword = "secretvalue123"')
         self.assertEqual(findings[0].line, 2)
 
 if __name__ == "__main__":
