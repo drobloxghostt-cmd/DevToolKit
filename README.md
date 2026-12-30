@@ -1,62 +1,70 @@
-# 🧰 DevToolKit
+<div align="center">
+
+<img src="assets/devtoolkit-banner.svg" alt="DevToolKit — Useful tools. Smoother workflows." width="100%" />
 
 ### A growing collection of practical tools for developers.
 
-[![Repository](https://img.shields.io/badge/status-in%20development-orange?style=for-the-badge)](https://github.com/drobloxghostt-cmd/DevToolKit)
-[![GitHub issues](https://img.shields.io/github/issues/drobloxghostt-cmd/DevToolKit?style=for-the-badge)](https://github.com/drobloxghostt-cmd/DevToolKit/issues)
-[![GitHub stars](https://img.shields.io/github/stars/drobloxghostt-cmd/DevToolKit?style=for-the-badge)](https://github.com/drobloxghostt-cmd/DevToolKit/stargazers)
+[![Status](https://img.shields.io/badge/status-in%20development-orange?style=for-the-badge)](https://github.com/drobloxghostt-cmd/DevToolKit)
+[![Issues](https://img.shields.io/github/issues/drobloxghostt-cmd/DevToolKit?style=for-the-badge&logo=github)](https://github.com/drobloxghostt-cmd/DevToolKit/issues)
+[![Stars](https://img.shields.io/github/stars/drobloxghostt-cmd/DevToolKit?style=for-the-badge&logo=github)](https://github.com/drobloxghostt-cmd/DevToolKit/stargazers)
 
-> **Build smarter. Keep useful tools close.**
->
-> DevToolKit is an early-stage open-source project. Its goal is to bring useful developer utilities together in one clear, approachable place.
+**Build smarter. Keep useful tools close.**
+
+[Explore the project](#-what-is-devtoolkit) · [Roadmap](#-roadmap) · [Suggest an idea](https://github.com/drobloxghostt-cmd/DevToolKit/issues)
+
+</div>
 
 ---
 
 ## ✨ What is DevToolKit?
 
-DevToolKit is being shaped into a practical toolkit for everyday development work. The project is currently at its starting stage, so features and implementation details will be documented here as they are built and verified.
+DevToolKit is an early-stage open-source project being shaped into a practical toolkit for everyday development work. The aim is to make useful developer utilities easy to discover and use.
 
-## 🧭 Project roadmap
+> The project is at its starting stage. Features listed below are plans, not released functionality.
 
-The following are **planned directions**, not released features:
+## 🧭 Roadmap
 
-- [ ] Choose the initial tools and define their scope
-- [ ] Set up the project structure and development workflow
-- [ ] Build and document the first working utility
-- [ ] Add tests and usage examples
-- [ ] Improve reliability, accessibility, and developer experience
+| Status | Milestone |
+|:---:|---|
+| ⬜ | Choose the first utilities and define their scope |
+| ⬜ | Set up the project structure and development workflow |
+| ⬜ | Build and document the first working utility |
+| ⬜ | Add tests and practical usage examples |
+| ⬜ | Improve reliability, accessibility, and developer experience |
 
 ## 🚀 Getting started
 
-There is no installable release yet. Setup instructions will be added once the first tool is implemented.
+There is no installable release yet. Setup instructions will be published when the first tool is implemented.
 
-For now, you can:
-1. ⭐ Star the repository to follow its progress.
-2. 👀 Watch the repository for updates.
-3. 💬 Open an issue with a useful tool idea or suggestion.
+Until then, you can:
+- ⭐ **Star** the repository to follow its progress.
+- 👀 **Watch** the repository for updates.
+- 💡 **Suggest an idea** through the [Issues page](https://github.com/drobloxghostt-cmd/DevToolKit/issues).
 
 ## 🤝 Contributing
 
 Ideas, feedback, and thoughtful contributions are welcome.
 
-- Open an [issue](https://github.com/drobloxghostt-cmd/DevToolKit/issues) to suggest an improvement or report a problem.
-- Keep suggestions focused and include enough detail to understand the use case.
-- For code contributions, please discuss substantial changes in an issue first.
+1. Open an [issue](https://github.com/drobloxghostt-cmd/DevToolKit/issues) to suggest an improvement or report a problem.
+2. Explain the use case clearly so it can be evaluated.
+3. Discuss substantial code changes in an issue before starting work.
 
-Contribution guidelines will be added as the project grows.
+Contribution instructions will be expanded as the project grows.
 
 ## 📌 Project status
 
-**Early development — the toolkit is not yet ready for production use.**
+**Early development — not ready for production use.**
 
-This README will be updated as real features become available. Planned items will only be marked complete after they are implemented and checked.
+This README will be updated as real features are implemented and checked. Planned items will only be marked complete when they are actually available.
 
 ---
 
 <div align="center">
 
+**Thanks for checking out DevToolKit!**
+
 Made with curiosity and a love for building useful things.
 
-**[Explore the repository](https://github.com/drobloxghostt-cmd/DevToolKit) · [Share an idea](https://github.com/drobloxghostt-cmd/DevToolKit/issues)**
+[⬆ Back to top](#-devtoolkit)
 
 </div>
