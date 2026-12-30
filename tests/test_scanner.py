@@ -78,8 +78,10 @@ class ScannerTests(unittest.TestCase):
 
     def test_does_not_follow_symlinked_files(self):
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            outside = root / "outside.env"
+            parent = Path(directory)
+            root = parent / "scan-root"
+            root.mkdir()
+            outside = parent / "outside.env"
             outside.write_text('password = "secretvalue123"', encoding="utf-8")
             link = root / "linked.env"
             try:
