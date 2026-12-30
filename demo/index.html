@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src 'none';">
+  <title>DevToolKit · Browser demo</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#edf2ff;background:#090e1d;font-synthesis:none}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 0%,#282052 0,transparent 42%),#090e1d}
+    main{width:min(960px,calc(100% - 32px));margin:0 auto;padding:48px 0 64px}
+    a{color:#9edcff}.eyebrow{color:#a99bff;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    h1{font-size:clamp(2.2rem,7vw,4rem);letter-spacing:-.055em;margin:.45rem 0}.lead{color:#aebbd4;max-width:650px;line-height:1.65}
+    .panel{margin-top:28px;padding:24px;border:1px solid #283653;border-radius:20px;background:#101a2dcc;box-shadow:0 24px 80px #0005}
+    .privacy{display:flex;gap:10px;align-items:flex-start;color:#b8f3dc;background:#102b2a;border:1px solid #245b51;padding:14px 16px;border-radius:12px;font-size:.9rem;line-height:1.5}
+    label{display:block;font-weight:700;margin:20px 0 8px}textarea{width:100%;min-height:190px;resize:vertical;background:#080f20;color:#e7edff;border:1px solid #344563;border-radius:12px;padding:15px;font: .9rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+    input[type=file]{max-width:100%;color:#c6d2e8}button{border:0;border-radius:11px;padding:12px 18px;font-weight:800;background:linear-gradient(100deg,#9b82ff,#52d7e9);color:#07101e;cursor:pointer}
+    button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #68dff0;outline-offset:3px}
+    .actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}.hint{font-size:.84rem;color:#9cabc5}
+    #results{margin-top:22px}.result{padding:13px 15px;margin:9px 0;border:1px solid #344563;border-radius:10px;background:#0a1324;font: .88rem/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+    .empty{color:#b8f3dc}.warning{color:#ffd68b}.foot{margin-top:28px;color:#8190ab;font-size:.82rem;line-height:1.6}
+    @media(max-width:600px){main{padding-top:30px}.panel{padding:17px}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">DevToolKit · Interactive preview</div>
+  <h1>Check locally.<br>Share nothing.</h1>
+  <p class="lead">Try the first DevToolKit utility: a lightweight pattern scanner for common credential exposures. Paste sample text or select files from your device.</p>
+  <section class="panel" aria-label="Local scanner">
+    <div class="privacy"><span aria-hidden="true">◆</span><span><strong>Private by design.</strong> This demo runs entirely in your browser. It has no network requests and never displays matched secret values. Only choose files you are comfortable inspecting in this browser tab.</span></div>
+    <label for="source">Paste sample text</label>
+    <textarea id="source" spellcheck="false" placeholder="Paste a configuration snippet or sample text here…"></textarea>
+    <label for="files">Or select local text files</label>
+    <input id="files" type="file" multiple>
+    <div class="actions"><button id="scan" type="button">Scan locally</button><button id="clear" type="button">Clear</button><span class="hint">No files are uploaded or changed.</span></div>
+    <div id="results" aria-live="polite"></div>
+  </section>
+  <p class="foot">This is an educational preview, not a complete security scanner. Pattern matching can miss unfamiliar formats and produce false positives. Review findings manually. For the full Python CLI, see the <a href="https://github.com/drobloxghostt-cmd/DevToolKit">repository</a>.</p>
+</main>
+<script>
+(() => {
+  "use strict";
+  const patterns = [
+    ["private-key", /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/, "Private key material detected."],
+    ["aws-access-key", /\bAKIA[0-9A-Z]{16}\b/, "Possible AWS access key ID detected."],
+    ["github-token", /\bgh[pousr]_[A-Za-z0-9_]{20,}\b/, "Possible GitHub token detected."],
+    ["generic-secret-assignment", /\b(?:api[_-]?key|access[_-]?token|client[_-]?secret|password)\b\s*[:=]\s*["']?(?!\$\{|<|\*{3}|your[_ -]|changeme\b|example\b|dummy\b)[A-Za-z0-9_./+=-]{8,}/i, "Possible hard-coded secret assignment detected."]
+  ];
+  const source = document.getElementById("source");
+  const files = document.getElementById("files");
+  const results = document.getElementById("results");
+  function scanText(text, name) {
+    const found = [];
+    text.split(/\r?\n/).forEach((line, index) => {
+      for (const [rule, pattern, message] of patterns) {
+        if (pattern.test(line)) found.push({name, line:index+1, rule, message});
+      }
+    });
+    return found;
+  }
+  function addResult(item) {
+    const node = document.createElement("div");
+    node.className = "result";
+    node.textContent = item.name + ":" + item.line + "  [" + item.rule + "] " + item.message;
+    results.appendChild(node);
+  }
+  document.getElementById("scan").addEventListener("click", async () => {
+    results.replaceChildren();
+    let all = scanText(source.value, "pasted-text");
+    for (const file of files.files) {
+      if (file.size > 2 * 1024 * 1024) {
+        all.push({name:file.name,line:0,rule:"skipped-large-file",message:"Skipped: browser demo limit is 2 MiB per file."});
+        continue;
+      }
+      try { all = all.concat(scanText(await file.text(), file.name)); }
+      catch { all.push({name:file.name,line:0,rule:"read-error",message:"Could not read this file."}); }
+    }
+    if (!all.length) {
+      const p = document.createElement("p"); p.className = "empty"; p.textContent = "No supported patterns found in the provided text.";
+      results.appendChild(p);
+    } else {
+      const summary = document.createElement("p"); summary.className = "warning";
+      summary.textContent = all.length + " possible finding(s). Matched values are intentionally hidden. Review each result manually.";
+      results.appendChild(summary);
+      all.forEach(addResult);
+    }
+  });
+  document.getElementById("clear").addEventListener("click", () => {
+    source.value = ""; files.value = ""; results.replaceChildren(); source.focus();
+  });
+})();
+</script>
+</body>
+</html>
