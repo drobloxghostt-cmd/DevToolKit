@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">DevToolKit — Build smarter</title>
+  <desc id="desc">A dark navy and violet gradient banner for the DevToolKit developer utilities project.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10172a"/>
+      <stop offset=".55" stop-color="#20204a"/>
+      <stop offset="1" stop-color="#35205f"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#c4b5fd" stroke-opacity=".09" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="360" rx="28" fill="url(#bg)"/>
+  <rect width="1200" height="360" rx="28" fill="url(#grid)"/>
+  <circle cx="1030" cy="90" r="170" fill="#8b5cf6" opacity=".12"/>
+  <circle cx="1080" cy="300" r="190" fill="#38bdf8" opacity=".09"/>
+  <g transform="translate(82 92)">
+    <rect width="112" height="112" rx="28" fill="url(#glow)"/>
+    <path d="M43 30 20 56l23 26M69 30l23 26-23 26M64 20 48 92" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="230" y="150" fill="#fff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="62" font-weight="800" letter-spacing="-2">DevToolKit</text>
+  <text x="234" y="202" fill="#d8d7ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25">Useful tools. Smoother workflows.</text>
+  <g transform="translate(234 244)" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700">
+    <rect width="176" height="38" rx="19" fill="#ffffff" fill-opacity=".12" stroke="#c4b5fd" stroke-opacity=".35"/>
+    <text x="88" y="25" fill="#f5f3ff" text-anchor="middle">OPEN SOURCE</text>
+    <rect x="190" width="194" height="38" rx="19" fill="#ffffff" fill-opacity=".12" stroke="#c4b5fd" stroke-opacity=".35"/>
+    <text x="287" y="25" fill="#f5f3ff" text-anchor="middle">IN DEVELOPMENT</text>
+  </g>
+  <g transform="translate(935 135)" fill="none" stroke="#c4b5fd" stroke-opacity=".55" stroke-width="2">
+    <rect x="0" y="0" width="132" height="92" rx="14"/>
+    <path d="M18 25h96M18 45h70M18 65h82"/>
+    <circle cx="106" cy="25" r="4" fill="#38bdf8" stroke="none"/>
+  </g>
+</svg>
