@@ -2,112 +2,168 @@
 
 <img src="assets/devtoolkit-banner.svg" alt="DevToolKit — Useful tools. Smoother workflows." width="100%" />
 
-### Practical, local-first utilities for developers.
+### Small, focused utilities for safer developer workflows.
 
-[![Status](https://img.shields.io/badge/status-early%20development-orange?style=for-the-badge)](https://github.com/drobloxghostt-cmd/DevToolKit)
-[![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![License](https://img.shields.io/badge/license-MIT-22c55e?style=for-the-badge)](LICENSE)
-[![Issues](https://img.shields.io/github/issues/drobloxghostt-cmd/DevToolKit?style=for-the-badge&logo=github)](https://github.com/drobloxghostt-cmd/DevToolKit/issues)
+[![CI](https://github.com/drobloxghostt-cmd/DevToolKit/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/drobloxghostt-cmd/DevToolKit/actions/workflows/tests.yml)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-7C3AED.svg)](LICENSE)
+[![Issues](https://img.shields.io/github/issues/drobloxghostt-cmd/DevToolKit)](https://github.com/drobloxghostt-cmd/DevToolKit/issues)
+[![Last commit](https://img.shields.io/github/last-commit/drobloxghostt-cmd/DevToolKit)](https://github.com/drobloxghostt-cmd/DevToolKit/commits/main)
 
-**Build smarter. Keep useful tools close.**
+**Useful by design. Local by default. Open to everyone.**
 
-[Explore](#-what-is-devtoolkit) · [Try the scanner](#-quick-start) · [Roadmap](#-roadmap) · [Contribute](#-contributing)
+[Quick start](#-quick-start) · [Features](#-the-first-tool-local-secret-scanner) · [Architecture](docs/architecture.md) · [Roadmap](#-roadmap) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
 ---
 
-## ✨ What is DevToolKit?
+## ✦ What is DevToolKit?
 
-DevToolKit is an open-source project for small, practical developer utilities. The focus is on tools that are understandable, easy to run, and useful in everyday workflows.
+DevToolKit is an open-source collection of small developer utilities built around one idea: everyday tools should be easy to understand, quick to run, and predictable.
 
-## 🔐 First utility: Local Secret Scanner
+The project is intentionally **local-first**. The first utility runs on your machine, reads files without modifying them, and does not upload file contents.
 
-A lightweight command-line scanner that checks supported text files for common signs of accidentally exposed credentials.
+> [!NOTE]
+> DevToolKit is in early development. The scanner is an initial utility, not a complete security product. Review its limitations before relying on its results.
 
-- Detects several recognizable patterns, including GitHub tokens, AWS access-key IDs, private-key headers, and generic secret assignments.
-- Reports the file, line number, and rule—**not the matched credential value**.
-- Runs locally and makes no network requests.
-- Supports readable terminal output and JSON output.
-- Uses only the Python standard library at runtime.
+## 🔐 The first tool: Local Secret Scanner
 
-> **Important:** This is an early, pattern-based helper—not a complete secret-detection or security product. It can produce false positives and miss unfamiliar formats. Review findings manually.
+Find common patterns that may indicate credentials were accidentally committed to a project.
+
+| Capability | Current behavior |
+|---|---|
+| GitHub token patterns | Detects selected token prefixes |
+| AWS access-key IDs | Detects the common AKIA pattern |
+| Private-key headers | Detects common PEM/OpenSSH headers |
+| Generic assignments | Checks selected names such as password, api_key, and client_secret |
+| Output | Human-readable terminal output or JSON |
+| Privacy | Reports location and rule, never the matched value |
+| Network | No network requests |
+| File handling | Read-only; skips common generated and dependency folders |
+
+### See it in action
+
+~~~text
+$ devtoolkit ./sample-project
+
+Found 2 possible credential exposure(s):
+  config/settings.py:18  [generic-secret-assignment]
+  .env.example:7         [github-token]
+
+Review each match manually. No matched secret values are displayed.
+~~~
+
+*Illustrative output only; exact findings depend on the files being scanned.*
 
 ## 🚀 Quick start
 
-Requires Python 3.10 or newer.
+**Requirements:** Python 3.10 or newer.
 
-Clone the repository and install the project in editable mode:
-
-```bash
+~~~bash
 git clone https://github.com/drobloxghostt-cmd/DevToolKit.git
 cd DevToolKit
 python -m pip install -e .
-```
+~~~
 
 Scan the current directory:
 
-```bash
+~~~bash
 devtoolkit .
-```
+~~~
 
-Scan a specific file or folder:
+Scan one file or another directory:
 
-```bash
+~~~bash
 devtoolkit ./src
-```
+~~~
 
-Get machine-readable output:
+Get JSON output for scripts and automation:
 
-```bash
+~~~bash
 devtoolkit . --json
-```
+~~~
 
-Run the test suite:
+Check the installed version:
 
-```bash
+~~~bash
+devtoolkit --version
+~~~
+
+Run the test suite from a source checkout:
+
+~~~bash
 python -m unittest discover -s tests -v
-```
+~~~
 
-The scanner exits with code **0** when no supported patterns are found, **1** when findings are reported, and **2** for a path or access error.
+### Exit codes
 
-## 🧭 Roadmap
+| Code | Meaning |
+|:---:|---|
+| 0 | No supported patterns found |
+| 1 | One or more possible findings reported |
+| 2 | A path or access error occurred |
+
+## 🧩 Design principles
+
+- **Local-first:** file contents stay on the machine running the scanner.
+- **Read-only:** scanning does not edit or delete files.
+- **Redacted output:** matched credential values are never printed.
+- **Small surface area:** standard-library runtime; no external service required.
+- **Honest detection:** pattern matching is useful, but it is not proof that a secret is valid or exhaustive coverage.
+
+Read the [architecture overview](docs/architecture.md) and [detection scope](docs/detection-rules.md) for implementation details.
+
+## 🗺️ Roadmap
 
 | Status | Milestone |
 |:---:|---|
-| 🟡 | First local secret-scanning utility — initial implementation |
-| ⬜ | Expand test coverage and add more documented test cases |
-| ⬜ | Add configurable ignore rules |
-| ⬜ | Add more small developer utilities based on community feedback |
-| ⬜ | Publish versioned releases and contribution guidance |
+| 🟡 | Initial local secret scanner and command-line interface |
+| 🟡 | Unit tests and Python CI matrix |
+| 🟡 | Contributor, security, and architecture documentation |
+| ⬜ | User-configurable ignore rules |
+| ⬜ | SARIF output for compatible code-scanning workflows |
+| ⬜ | More focused utilities shaped by real user feedback |
+| ⬜ | First tagged release after validation |
 
-## 🧪 Quality checks
+🟡 = implemented in the current development branch; not necessarily merged or released. ⬜ = planned.
 
-GitHub Actions is configured to run the Python unit tests on Python 3.10, 3.11, and 3.12 for pushes to the main/feature branches and pull requests.
+## 🧪 Quality and development
+
+The GitHub Actions workflow runs the unit tests across supported Python versions and checks that the package builds. Check the [Actions tab](https://github.com/drobloxghostt-cmd/DevToolKit/actions) for the latest result.
+
+For local development:
+
+~~~bash
+python -m pip install -e .
+python -m unittest discover -s tests -v
+python -m pip install build
+python -m build
+~~~
 
 ## 🤝 Contributing
 
-Bug reports, thoughtful suggestions, and improvements are welcome.
+Contributions are welcome—especially reproducible bug reports, focused tests, documentation improvements, and practical feature proposals.
 
-1. Check existing [issues](https://github.com/drobloxghostt-cmd/DevToolKit/issues).
-2. Open an issue with a clear use case or reproducible problem.
-3. For substantial changes, discuss the approach before opening a pull request.
-4. Include tests and update documentation when changing behavior.
+1. Read [CONTRIBUTING.md](CONTRIBUTING.md).
+2. Search existing [issues](https://github.com/drobloxghostt-cmd/DevToolKit/issues).
+3. Open an issue to discuss larger changes.
+4. Include tests and update docs when behavior changes.
 
-Please read [SECURITY.md](SECURITY.md) before reporting a security concern.
+Please never submit real credentials, private keys, or sensitive repository contents. See [SECURITY.md](SECURITY.md) for responsible reporting guidance.
 
-## 📌 Project status
+## 📄 License
 
-DevToolKit is in early development. The scanner is an initial utility and should not be treated as a replacement for a dedicated secrets-management or security-scanning solution.
+DevToolKit is released under the [MIT License](LICENSE).
 
 ---
 
 <div align="center">
 
-**Small tools. Clear behavior. Better workflows.**
+**Build small. Build useful. Build in the open.**
 
-Made with curiosity and a love for building useful things.
+If this project is useful, consider starring it or sharing a constructive suggestion.
 
-[⬆ Back to top](#-devtoolkit)
+[⬆ Back to top](#devtoolkit)
 
 </div>
