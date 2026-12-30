@@ -12,7 +12,7 @@
 
 **Useful by design. Local by default. Open to everyone.**
 
-[Quick start](#-quick-start) · [Features](#-the-first-tool-local-secret-scanner) · [Architecture](docs/architecture.md) · [Roadmap](#-roadmap) · [Contributing](CONTRIBUTING.md)
+[Quick start](#-quick-start) · [Try the browser demo](demo/) · [Features](#-the-first-tool-local-secret-scanner) · [Architecture](docs/architecture.md) · [Roadmap](#-roadmap) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -42,7 +42,11 @@ Find common patterns that may indicate credentials were accidentally committed t
 | Network | No network requests |
 | File handling | Read-only; skips common generated and dependency folders |
 
-### See it in action
+### Try it in your browser
+
+Open the **[interactive browser demo](demo/)** to paste sample text or select local text files. The demo runs locally in your browser tab, makes no network requests, and never displays matched values. See [demo privacy and limitations](docs/browser-demo.md).
+
+### CLI example
 
 ~~~text
 $ devtoolkit ./sample-project
@@ -121,6 +125,7 @@ Read the [architecture overview](docs/architecture.md) and [detection scope](doc
 | 🟡 | Initial local secret scanner and command-line interface |
 | 🟡 | Unit tests and Python CI matrix |
 | 🟡 | Contributor, security, and architecture documentation |
+| 🟡 | Dependency-free browser demo |
 | ⬜ | User-configurable ignore rules |
 | ⬜ | SARIF output for compatible code-scanning workflows |
 | ⬜ | More focused utilities shaped by real user feedback |
